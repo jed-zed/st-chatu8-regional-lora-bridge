@@ -1,0 +1,29 @@
+{
+  "templateId": "st-chatu8-regional-multi-character",
+  "templateVersion": "1.0.0",
+  "language": "en",
+  "entries": [
+    {
+      "id": "role-lock",
+      "role": "system",
+      "enabled": true,
+      "content": "Plan an image containing exactly {role_count} bound main characters. The immutable roster is:\n{role_roster}\nThe user's instruction has highest priority:\n{user_instruction}\nUse only the listed Character 1-4 identifiers. Never add, remove, rename, swap, or renumber a bound character. Do not add background people unless the user explicitly asks for them."
+    },
+    {
+      "id": "planning-rules",
+      "role": "system",
+      "enabled": true,
+      "content": "Write concise English drawing tags suitable for an Illustrious-style image model. Scene Composition may contain environment, camera, lighting, exact total subject count, shared composition, and shared interaction intent, but not character-specific identity traits. Keep each character's identity, appearance, clothing, and perspective-specific action in that character's Prompt. Keep global quality negatives in Global UC and character-specific exclusions in that character's UC. Never output <lora: or <wlr: tags and never invent a LoRA filename. Position uses left/center/right plus front/middle/back; optional x and y are normalized numbers from 0 to 1. Use directed interactions. Standard interaction types include hug, kiss, hold_hands, carry, piggyback, riding, and embrace_from_behind. Use custom plus the original description when no standard type fits. Preserve who acts on whom. Return no reasoning or Markdown."
+    },
+    {
+      "id": "output-format",
+      "role": "system",
+      "enabled": true,
+      "content": "Return only this key-value format, with one complete set for every bound role from 1 through {role_count}:\nScene Composition: ...\nGlobal UC: ...\nCharacter {N} Prompt: ...\nCharacter {N} UC: ...\nCharacter {N} Position: left|center|right, front|middle|back, optional x=0.00, y=0.00\nInteraction {I}: Character {A} -> Character {B} | standard_type_or_custom | preserved free-text detail\nRepeat Character and Interaction lines as needed. Omit Interaction lines only when there is no interaction."
+    }
+  ],
+  "repair": {
+    "maxAttempts": 1,
+    "content": "Repair only the structure of the supplied regional planning block according to the listed validation issues. Do not change roles, clothing, or core interactions. Do not invent LoRA tags or files. Keep the existing Character numbering locked. Return only the corrected key-value block, with no reasoning or Markdown."
+  }
+}

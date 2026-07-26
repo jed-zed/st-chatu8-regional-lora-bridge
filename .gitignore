@@ -1,0 +1,23 @@
+node_modules/
+coverage/
+dist/
+tmp/
+local/
+testbed/
+*.log
+*.local.json
+.env
+.env.*
+!.env.example
+
+# Never publish local SillyTavern or ComfyUI state.
+validation/
+workflows/private/
+**/settings.json
+**/secrets.json
+**/*.sqlite
+**/*.db
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp

@@ -1,0 +1,16 @@
+{
+  "name": "st-chatu8-regional-lora-bridge",
+  "version": "0.0.0-development",
+  "description": "A companion bridge for per-character regional LoRA planning in st-chatu8.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan": "node scripts/check-repository.mjs",
+    "patch": "node scripts/controlled-patch.mjs",
+    "check": "npm test && npm run scan"
+  }
+}
