@@ -31,3 +31,5 @@
 工作流仍在优化，因此当前先实现与工作流无关的 Regional Plan Module；只有 Workflow Contract 冻结后才编写具体 Adapter。
 
 受控安装、更新和回滚命令见 [docs/controlled-update.zh-CN.md](docs/controlled-update.zh-CN.md)。
+
+旧版智绘姬使用的 [FreeFuse 三区随人分区模板](workflows/README.md)已单独归档，可用于检查三角色 LoRA 与遮罩链路。

@@ -34,3 +34,5 @@ The non-workflow Regional Plan Module is being implemented first. Workflow-speci
 
 See [CONTEXT.md](CONTEXT.md) for project terminology and [docs/adr](docs/adr) for decisions.
 Controlled installation and rollback are documented in [docs/controlled-update.md](docs/controlled-update.md). No GitHub Releases are published.
+
+The [FreeFuse three-region workflow](workflows/README.md) documents the archived API template and its three role-specific LoRA and mask paths.
