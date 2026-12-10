@@ -1,6 +1,6 @@
 # FreeFuse SDXL Performance and Cache Optimization
 
-This note summarizes the three-layer optimization documented alongside [freefuse-dual-cache-optimized-api.template.json](../workflows/freefuse-dual-cache-optimized-api.template.json) for multi-character FreeFuse SDXL workflows in ComfyUI.
+This note summarizes the three-layer optimization documented alongside [freefuse-dual-cache-optimized-api.template.json](../workflows/freefuse-dual-cache-optimized-api.template.json) and [freefuse-three-cache-optimized-api.template.json](../workflows/freefuse-three-cache-optimized-api.template.json) for multi-character FreeFuse SDXL workflows in ComfyUI.
 
 ## 1. ComfyUI Startup Flags (`--fp8_e4m3fn-unet` and `--cache-ram 2 6`)
 

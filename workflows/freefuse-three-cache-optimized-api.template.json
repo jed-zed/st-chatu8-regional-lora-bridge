@@ -1,0 +1,662 @@
+{
+  "3": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "add_noise": "disable",
+      "noise_seed": [
+        "202",
+        0
+      ],
+      "steps": "%steps%",
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "positive": [
+        "277",
+        0
+      ],
+      "negative": [
+        "153",
+        0
+      ],
+      "model": [
+        "225",
+        0
+      ],
+      "latent_image": [
+        "224",
+        1
+      ],
+      "start_at_step": 10,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable"
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "%MODEL_NAME%"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "23": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": "%width%",
+      "height": "%height%",
+      "batch_size": 1
+    }
+  },
+  "153": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "%negative_prompt%",
+      "clip": [
+        "193",
+        1
+      ]
+    }
+  },
+  "165": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "219",
+        0
+      ],
+      "clip": [
+        "193",
+        1
+      ]
+    }
+  },
+  "175": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "%GLOBAL_STYLE_LORA%",
+      "strength_model": 1,
+      "strength_clip": 1,
+      "model": [
+        "4",
+        0
+      ],
+      "clip": [
+        "4",
+        1
+      ]
+    }
+  },
+  "188": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "%GLOBAL_CONTRAST_LORA%",
+      "strength_model": -2,
+      "strength_clip": 1,
+      "model": [
+        "175",
+        0
+      ],
+      "clip": [
+        "175",
+        1
+      ]
+    }
+  },
+  "189": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "%GLOBAL_BRIGHTNESS_LORA%",
+      "strength_model": 0.5,
+      "strength_clip": 1,
+      "model": [
+        "188",
+        0
+      ],
+      "clip": [
+        "188",
+        1
+      ]
+    }
+  },
+  "193": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "%GLOBAL_SATURATION_LORA%",
+      "strength_model": -1,
+      "strength_clip": 1,
+      "model": [
+        "189",
+        0
+      ],
+      "clip": [
+        "189",
+        1
+      ]
+    }
+  },
+  "202": {
+    "class_type": "CR Seed",
+    "inputs": {
+      "seed": "%seed%"
+    }
+  },
+  "212": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "FreeFuse/final",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  },
+  "218": {
+    "class_type": "WeiLinPromptUI",
+    "inputs": {
+      "positive": "%prompt%",
+      "auto_random": false,
+      "lora_str": "",
+      "temp_str": "[]",
+      "temp_lora_str": "",
+      "random_template": "",
+      "打开提示词编辑器": "",
+      "打开Lora堆": "",
+      "opt_clip": [
+        "193",
+        1
+      ],
+      "opt_model": [
+        "193",
+        0
+      ]
+    }
+  },
+  "219": {
+    "class_type": "StringFunction|pysssss",
+    "inputs": {
+      "action": "append",
+      "tidy_tags": "yes",
+      "text_a": "%GLOBAL_STYLE_PROMPT%",
+      "text_b": [
+        "218",
+        0
+      ],
+      "text_c": ""
+    }
+  },
+  "220": {
+    "inputs": {
+      "model": [
+        "193",
+        0
+      ],
+      "clip": [
+        "193",
+        1
+      ],
+      "lora_name": "%FREEFUSE_CHAR_A_LORA%",
+      "adapter_name": "char_a",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "221": {
+    "inputs": {
+      "model": [
+        "220",
+        0
+      ],
+      "clip": [
+        "220",
+        1
+      ],
+      "freefuse_data": [
+        "220",
+        2
+      ],
+      "lora_name": "%FREEFUSE_CHAR_B_LORA%",
+      "adapter_name": "char_b",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "222": {
+    "inputs": {
+      "freefuse_data": [
+        "259",
+        2
+      ],
+      "adapter_name_1": "char_a",
+      "concept_text_1": "%FREEFUSE_CHAR_A_PROMPT%",
+      "adapter_name_2": "char_b",
+      "concept_text_2": "%FREEFUSE_CHAR_B_PROMPT%",
+      "adapter_name_3": "char_c",
+      "concept_text_3": "%FREEFUSE_CHAR_C_PROMPT%",
+      "enable_background": false
+    },
+    "class_type": "FreeFuseConceptMap"
+  },
+  "223": {
+    "inputs": {
+      "clip": [
+        "259",
+        1
+      ],
+      "freefuse_data": [
+        "222",
+        0
+      ],
+      "prompt": [
+        "219",
+        0
+      ],
+      "filter_meaningless": true,
+      "filter_single_char": true
+    },
+    "class_type": "FreeFuseTokenPositions"
+  },
+  "224": {
+    "inputs": {
+      "model": [
+        "271",
+        0
+      ],
+      "conditioning": [
+        "165",
+        0
+      ],
+      "neg_conditioning": [
+        "153",
+        0
+      ],
+      "latent": [
+        "275",
+        0
+      ],
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "seed": [
+        "202",
+        0
+      ],
+      "steps": "%steps%",
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "collect_step": 10,
+      "collect_regions": "output_early,input_deep,input_deep_2",
+      "collect_tf_index": 3,
+      "top_k_ratio": 0.01,
+      "balance_lr": 0.001,
+      "start_step": 5,
+      "retry_min_faces": 3,
+      "retry_max": 2,
+      "retry_lookahead_model": [
+        "193",
+        0
+      ],
+      "retry_lookahead_positive": [
+        "277",
+        0
+      ],
+      "retry_vae": [
+        "4",
+        2
+      ],
+      "retry_lookahead_steps": 5
+    },
+    "class_type": "FreeFuseAnchoredRegions"
+  },
+  "225": {
+    "inputs": {
+      "model": [
+        "259",
+        0
+      ],
+      "masks": [
+        "273",
+        0
+      ],
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "latent": [
+        "23",
+        0
+      ],
+      "enable_token_masking": true,
+      "enable_attention_bias": true,
+      "bias_scale": 5,
+      "positive_bias_scale": 1,
+      "bidirectional": true,
+      "use_positive_bias": true,
+      "bias_blocks": "all",
+      "pad_cfg_batch": true,
+      "fast_lora": true,
+      "sdpa_attention": true,
+      "sdxl_proj_masks": true
+    },
+    "class_type": "FreeFuseMaskApplicator"
+  },
+  "259": {
+    "inputs": {
+      "model": [
+        "221",
+        0
+      ],
+      "clip": [
+        "221",
+        1
+      ],
+      "freefuse_data": [
+        "221",
+        2
+      ],
+      "lora_name": "%FREEFUSE_CHAR_C_LORA%",
+      "adapter_name": "char_c",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "260": {
+    "inputs": {
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "width": 64,
+      "height": 64,
+      "use_alpha": false,
+      "invert_alpha": false,
+      "threshold": 0.5
+    },
+    "class_type": "FreeFuseMaskBankFromImages"
+  },
+  "261": {
+    "inputs": {
+      "value": 0,
+      "width": 64,
+      "height": 64
+    },
+    "class_type": "SolidMask"
+  },
+  "262": {
+    "inputs": {
+      "value": 1,
+      "width": 26,
+      "height": 64
+    },
+    "class_type": "SolidMask"
+  },
+  "263": {
+    "inputs": {
+      "value": 1,
+      "width": 12,
+      "height": 64
+    },
+    "class_type": "SolidMask"
+  },
+  "264": {
+    "inputs": {
+      "destination": [
+        "261",
+        0
+      ],
+      "source": [
+        "262",
+        0
+      ],
+      "x": 38,
+      "y": 0,
+      "operation": "add"
+    },
+    "class_type": "MaskComposite"
+  },
+  "265": {
+    "inputs": {
+      "destination": [
+        "261",
+        0
+      ],
+      "source": [
+        "262",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    },
+    "class_type": "MaskComposite"
+  },
+  "266": {
+    "inputs": {
+      "destination": [
+        "261",
+        0
+      ],
+      "source": [
+        "263",
+        0
+      ],
+      "x": 26,
+      "y": 0,
+      "operation": "add"
+    },
+    "class_type": "MaskComposite"
+  },
+  "267": {
+    "inputs": {
+      "original_mask_bank": [
+        "260",
+        0
+      ],
+      "slot_names": "00:char_a\n01:char_b\n02:char_c",
+      "clamp_01": true,
+      "mask_00": [
+        "265",
+        0
+      ],
+      "mask_01": [
+        "266",
+        0
+      ],
+      "mask_02": [
+        "264",
+        0
+      ]
+    },
+    "class_type": "FreeFuseMaskReassemble"
+  },
+  "268": {
+    "inputs": {
+      "model": [
+        "193",
+        0
+      ],
+      "clip": [
+        "193",
+        1
+      ],
+      "lora_name": "%FREEFUSE_CHAR_C_LORA%",
+      "adapter_name": "char_c",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "269": {
+    "inputs": {
+      "model": [
+        "268",
+        0
+      ],
+      "clip": [
+        "268",
+        1
+      ],
+      "freefuse_data": [
+        "268",
+        2
+      ],
+      "lora_name": "%FREEFUSE_CHAR_B_LORA%",
+      "adapter_name": "char_b",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "270": {
+    "inputs": {
+      "model": [
+        "269",
+        0
+      ],
+      "clip": [
+        "269",
+        1
+      ],
+      "freefuse_data": [
+        "269",
+        2
+      ],
+      "lora_name": "%FREEFUSE_CHAR_A_LORA%",
+      "adapter_name": "char_a",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "class_type": "FreeFuseLoRALoader"
+  },
+  "271": {
+    "inputs": {
+      "model": [
+        "270",
+        0
+      ],
+      "masks": [
+        "267",
+        0
+      ],
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "latent": [
+        "23",
+        0
+      ],
+      "enable_token_masking": true,
+      "enable_attention_bias": true,
+      "bias_scale": 5,
+      "positive_bias_scale": 1,
+      "bidirectional": true,
+      "use_positive_bias": true,
+      "bias_blocks": "all",
+      "pad_cfg_batch": true,
+      "fast_lora": true,
+      "sdpa_attention": true,
+      "sdxl_proj_masks": true
+    },
+    "class_type": "FreeFuseMaskApplicator"
+  },
+  "273": {
+    "inputs": {
+      "image": [
+        "224",
+        4
+      ],
+      "masks": [
+        "224",
+        0
+      ],
+      "layout": "char_a,char_b,char_c",
+      "fallback_masks": [
+        "267",
+        0
+      ],
+      "split_by_person": true,
+      "grow": 0.75,
+      "identify": true
+    },
+    "class_type": "FreeFusePersonRegions"
+  },
+  "274": {
+    "inputs": {
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "layout_masks": [
+        "267",
+        0
+      ],
+      "latent": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "FreeFuseLayoutSketch"
+  },
+  "275": {
+    "inputs": {
+      "vae": [
+        "4",
+        2
+      ],
+      "pixels": [
+        "274",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "277": {
+    "inputs": {
+      "text": [
+        "219",
+        0
+      ],
+      "clip": [
+        "193",
+        1
+      ],
+      "freefuse_data": [
+        "223",
+        0
+      ],
+      "role_clip_1": [
+        "220",
+        1
+      ],
+      "role_name_1": "char_a",
+      "role_clip_2": [
+        "221",
+        1
+      ],
+      "role_name_2": "char_b",
+      "role_clip_3": [
+        "259",
+        1
+      ],
+      "role_name_3": "char_c"
+    },
+    "class_type": "FreeFuseRoleTextEncode"
+  }
+}

@@ -1,6 +1,6 @@
 # FreeFuse SDXL 性能与缓存命中率优化说明
 
-本文记录与 [freefuse-dual-cache-optimized-api.template.json](../workflows/freefuse-dual-cache-optimized-api.template.json) 配套的三层优化方案，用于在 ComfyUI 中提升多角色 FreeFuse SDXL 工作流的出图速度与跨提示词缓存命中率。
+本文记录与[双角色缓存优化模板](../workflows/freefuse-dual-cache-optimized-api.template.json)和[三角色缓存优化模板](../workflows/freefuse-three-cache-optimized-api.template.json)配套的三层优化方案，用于在 ComfyUI 中提升多角色 FreeFuse SDXL 工作流的出图速度与跨提示词缓存命中率。
 
 ## 1. ComfyUI 启动参数（`--fp8_e4m3fn-unet` 与 `--cache-ram 2 6`）
 

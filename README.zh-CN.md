@@ -32,4 +32,4 @@
 
 受控安装、更新和回滚命令见 [docs/controlled-update.zh-CN.md](docs/controlled-update.zh-CN.md)。
 
-[FreeFuse 工作流模板目录](workflows/README.md)包含旧版三区随人分区模板与新版[双角色缓存优化模板](workflows/freefuse-dual-cache-optimized-api.template.json)，配套的 FP8、`--cache-ram` 阈值与 `218` 旁路优化说明见[性能与缓存命中率优化文档](docs/freefuse-performance-and-caching.zh-CN.md)。
+[FreeFuse 工作流模板目录](workflows/README.md)包含旧版三区随人分区模板、新版[双角色缓存优化模板](workflows/freefuse-dual-cache-optimized-api.template.json)以及[三角色缓存优化模板](workflows/freefuse-three-cache-optimized-api.template.json)，配套的 FP8、`--cache-ram` 阈值与 `218` 旁路优化说明见[性能与缓存命中率优化文档](docs/freefuse-performance-and-caching.zh-CN.md)。
