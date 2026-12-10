@@ -35,4 +35,4 @@ The non-workflow Regional Plan Module is being implemented first. Workflow-speci
 See [CONTEXT.md](CONTEXT.md) for project terminology and [docs/adr](docs/adr) for decisions.
 Controlled installation and rollback are documented in [docs/controlled-update.md](docs/controlled-update.md). No GitHub Releases are published.
 
-The [FreeFuse workflows](workflows/README.md) document the archived three-region API template and the [cache-optimized dual-role FreeFuse template](workflows/freefuse-dual-cache-optimized-api.template.json), paired with the [FreeFuse performance and caching guide](docs/freefuse-performance-and-caching.md).
+The [FreeFuse workflows](workflows/README.md) document the archived three-region API template alongside the cache-optimized [dual-role template](workflows/freefuse-dual-cache-optimized-api.template.json) and [three-character template](workflows/freefuse-three-cache-optimized-api.template.json), paired with the [FreeFuse performance and caching guide](docs/freefuse-performance-and-caching.md).
