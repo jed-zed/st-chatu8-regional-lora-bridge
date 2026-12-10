@@ -32,4 +32,4 @@
 
 受控安装、更新和回滚命令见 [docs/controlled-update.zh-CN.md](docs/controlled-update.zh-CN.md)。
 
-旧版智绘姬使用的 [FreeFuse 三区随人分区模板](workflows/README.md)已单独归档，可用于检查三角色 LoRA 与遮罩链路。
+[FreeFuse 工作流模板目录](workflows/README.md)包含旧版三区随人分区模板与新版[双角色缓存优化模板](workflows/freefuse-dual-cache-optimized-api.template.json)，配套的 FP8、`--cache-ram` 阈值与 `218` 旁路优化说明见[性能与缓存命中率优化文档](docs/freefuse-performance-and-caching.zh-CN.md)。
